@@ -63,11 +63,11 @@ Once the HTTPS endpoint is deployed:
 4. The server is read-only and does not require OAuth credentials.
 5. Scan/discover the tools, review the five tools, and test search plus page retrieval.
 
-Custom MCP connection availability and permissions depend on the ChatGPT plan and workspace settings. OpenAI currently documents custom MCP connections for Business and Enterprise/Edu, with read/fetch access also available to Pro users. Check the current [OpenAI connection guide](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt).
+**Important for personal Free accounts:** OpenAI's current help documentation does not list Free as eligible for custom MCP server connections. It documents full custom MCP support for Business and Enterprise/Edu, and read/fetch-only custom MCP connections for Pro. Because these Turath tools are read-only, Pro's documented read/fetch access may be sufficient; Free is not currently listed. Business workspace creation is limited to admins/owners, while Enterprise/Edu admins can grant selected members permission. Check the current [OpenAI connection guide](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) for changes.
 
 ## Public ChatGPT app-directory submission
 
-Connecting a private/custom MCP server and publishing an app in the public ChatGPT directory are separate steps. A public listing requires a stable, publicly reachable HTTPS server and the separate OpenAI app-submission process. OpenAI's current review requirements also call for identity verification for the individual or business publisher and the `api.apps.write` permission in the OpenAI Platform organization.
+Connecting a private/custom MCP server and publishing an app in the public ChatGPT directory are separate steps. A public listing requires a stable, publicly reachable HTTPS server and the separate OpenAI app-submission process. OpenAI's current review requirements call for identity verification for the individual or business publisher and the `api.apps.write` permission in the OpenAI Platform organization. The current MCP review package also requires a successful production-server tool scan, domain verification, accurate tool annotations with justifications, and exactly five positive plus three negative test cases.
 
 The repository and deployment do not submit or publish an app on your behalf. After deployment and testing, follow the current [OpenAI remote MCP review requirements](https://developers.openai.com/plugins/deploy/app-review) and [app submission guidance](https://developers.openai.com/plugins/deploy/submission).
 
