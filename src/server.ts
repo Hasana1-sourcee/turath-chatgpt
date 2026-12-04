@@ -35,6 +35,7 @@ function createServer() {
     "search",
     {
       description: "Search the Turath Islamic book corpus. Returns matching passages with book, author, volume/page metadata and source attribution. Use Arabic or English search terms as appropriate. Optional filters can narrow results.",
+      annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
       inputSchema: {
         query: z.string().min(1).describe("Search phrase or words"),
         author: z.number().int().positive().optional().describe("Author ID filter"),
@@ -62,6 +63,7 @@ function createServer() {
     "get_author",
     {
       description: "Retrieve an author's biography from Turath by numeric author ID.",
+      annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
       inputSchema: { id: z.number().int().positive().describe("Turath author ID") },
     },
     async ({ id }) => {
@@ -74,6 +76,7 @@ function createServer() {
     "get_book_info",
     {
       description: "Retrieve Turath book metadata and structural indexes, including headings, page maps and volume bounds.",
+      annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
       inputSchema: { id: z.number().int().positive().describe("Turath book ID") },
     },
     async ({ id }) => {
@@ -86,6 +89,7 @@ function createServer() {
     "get_page",
     {
       description: "Retrieve one parsed page from a Turath book using its book ID and page number.",
+      annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
       inputSchema: {
         book_id: z.number().int().positive().describe("Turath book ID"),
         page_number: z.number().int().positive().describe("Page number / page ID accepted by Turath"),
@@ -101,6 +105,7 @@ function createServer() {
     "get_book_file",
     {
       description: "Retrieve the complete Turath JSON data file for a book, including metadata, indexes and all rendered pages. This can be a very large response; use get_page when only one page is needed.",
+      annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
       inputSchema: { id: z.number().int().positive().describe("Turath book ID") },
     },
     async ({ id }) => {
