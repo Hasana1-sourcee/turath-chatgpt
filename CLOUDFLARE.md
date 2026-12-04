@@ -33,7 +33,7 @@ In ChatGPT's **Add custom MCP server** form:
 - Description: `Search and retrieve books, pages, indexes and author biographies from Turath.`
 - Connection: **Server URL**
 - Server URL: `https://YOUR-WORKER.workers.dev/mcp`
-- Authentication: **No authentication**, if that choice is offered.
+- Authentication: select **No authentication** (ChatGPT's custom MCP form supports this option; do not leave OAuth selected).
 
 Create the plugin/app, then inspect the discovered tools. Test `search` with a small query and `get_book_info` with a known book ID before using the full-book tool.
 
