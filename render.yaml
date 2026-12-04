@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: turath-chatgpt
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: TRANSPORT
+        value: http
+      - key: HOST
+        value: 0.0.0.0
+      - key: MCP_RATE_LIMIT_PER_MINUTE
+        value: "60"
