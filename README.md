@@ -24,6 +24,21 @@ Successful results include a Turath source URL. The tools query Turath through t
 
 For full argument schemas and response examples, see the upstream [tools reference](https://github.com/adelpro/turath-mcp/blob/main/docs/tools.md).
 
+## Recommended: deploy free on Cloudflare Workers
+
+The repository now includes a Cloudflare Workers implementation using Streamable HTTP. This is the recommended route if Render asks for a payment card.
+
+1. Create a free account at https://dash.cloudflare.com/sign-up.
+2. Open **Workers & Pages** → **Create application** → **Import a repository**.
+3. Connect GitHub and select `Hasana1-sourcee/turath-chatgpt`.
+4. Set the root directory to `/`, build command to `npm install`, and deploy command to `npx wrangler deploy`. Leave the build output directory empty.
+5. Keep the account on **Workers Free**; do not upgrade to Workers Paid.
+6. After deployment, copy the assigned `workers.dev` hostname. The MCP endpoint is `https://YOUR-WORKER.workers.dev/mcp`; the health check is `https://YOUR-WORKER.workers.dev/health`.
+
+Full step-by-step instructions are in [CLOUDFLARE.md](CLOUDFLARE.md).
+
+Cloudflare advertises a free Workers tier with no credit card required to start. Its published limits include 100,000 requests per day and 10 ms CPU time per invocation. The Worker passes Turath JSON through as text to avoid expensive parsing of full-book files. Large responses may still encounter ChatGPT's own tool-output limits.
+
 ## Deploy to Render
 
 The repository includes a Render Blueprint and Dockerfile.
@@ -63,7 +78,7 @@ Once the HTTPS endpoint is deployed:
 4. The server is read-only and does not require OAuth credentials.
 5. Scan/discover the tools, review the five tools, and test search plus page retrieval.
 
-**Important for personal Free accounts:** OpenAI's current help documentation does not list Free as eligible for custom MCP server connections. It documents full custom MCP support for Business and Enterprise/Edu, and read/fetch-only custom MCP connections for Pro. Because these Turath tools are read-only, Pro's documented read/fetch access may be sufficient; Free is not currently listed. Business workspace creation is limited to admins/owners, while Enterprise/Edu admins can grant selected members permission. Check the current [OpenAI connection guide](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) for changes.
+**Account availability:** OpenAI's published eligibility documentation can differ from staged interface rollouts. The owner of this repository has personally confirmed that the **Add custom MCP server** form is visible in their ChatGPT account. If that form is available to you, use it to connect the deployed HTTPS endpoint. The server URL must be publicly reachable and use Streamable HTTP. Check OpenAI's current [connection guide](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) if the interface or eligibility changes.
 
 ## Public ChatGPT app-directory submission
 
